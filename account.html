@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .account-hero {
+            background: linear-gradient(135deg, #607456 0%, #4a5944 100%);
+            color: #EEE0CC;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .account-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .account-sidebar {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .user-profile {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #607456 0%, #10b981 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #607456;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-list li {
+            margin-bottom: 10px;
+        }
+
+        .menu-list button {
+            width: 100%;
+            padding: 12px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        .menu-list button:hover,
+        .menu-list button.active {
+            background: #607456;
+            color: #EEE0CC;
+        }
+
+        .account-content {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #607456;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #10b981;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.2);
+        }
+
+        .save-btn {
+            padding: 12px 30px;
+            background: #10b981;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #0d9e6a;
+        }
+
+        .order-card {
+            background: #f8f8f8;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: #607456;
+        }
+
+        .order-status {
+            padding: 4px 12px;
+            background: #10b981;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .order-items {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .account-container {
+                grid-template-columns: 1fr;
+            }
+
+            .account-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">KHS STUDIO</a>
+        <div class="search-box">
+            <input type="text" placeholder="Search Products...">
+            <button>Search</button>
+        </div>
+        <div class="menu-btn" id="menuBtn">☰</div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Cart</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+            <a href="account.html">Account</a>
+        </div>
+    </nav>
+
+    <div class="account-hero">
+        <h1>👤 My Account</h1>
+        <p>Manage your profile and orders</p>
+    </div>
+
+    <div class="account-container">
+        <div class="account-sidebar">
+            <div class="user-profile">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-name" id="displayName">Guest User</div>
+                <div class="profile-email" id="displayEmail">guest@example.com</div>
+            </div>
+            <ul class="menu-list">
+                <li><button class="menu-btn active" onclick="switchTab('profile')">📋 Profile</button></li>
+                <li><button class="menu-btn" onclick="switchTab('orders')">📦 Orders</button></li>
+                <li><button class="menu-btn" onclick="switchTab('settings')">⚙️ Settings</button></li>
+                <li><button class="menu-btn" onclick="logout()">🚪 Logout</button></li>
+            </ul>
+        </div>
+
+        <div class="account-content">
+            <!-- Profile Section -->
+            <div id="profile" class="content-section active">
+                <h2 class="section-title">Profile Information</h2>
+                <form id="profileForm" onsubmit="saveProfile(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter last name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter address">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="City">
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" placeholder="State">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP</label>
+                            <input type="text" id="zip" name="zip" placeholder="ZIP">
+                        </div>
+                    </div>
+                    <button type="submit" class="save-btn">💾 Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="content-section">
+                <h2 class="section-title">Order History</h2>
+                <div id="ordersList"></div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="content-section">
+                <h2 class="section-title">Account Settings</h2>
+                <form id="settingsForm" onsubmit="saveSettings(event)">
+                    <div class="form-group">
+                        <label for="password">New Password</label>
+                        <input type="password" id="password" placeholder="Enter new password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm password">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="newsletter" id="newsletter"> Subscribe to our newsletter
+                        </label>
+                    </div>
+                    <button type="submit" class="save-btn">💾 Save Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>KHS STUDIO</h3>
+                <p>Luxury fashion at its finest. Premium knitwear and apparel.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p>📞 +91 98765 43210</p>
+                <p>📧 info@estatepro.com</p>
+                <p>📍 New Delhi, India</p>
+            </div>
+            <div class="footer-col">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#">🌐</a>
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 KHS STUDIO. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            document.querySelectorAll('.menu-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+
+            // Load orders when clicking orders tab
+            if (tab === 'orders') {
+                loadOrders();
+            }
+        }
+
+        function loadProfile() {
+            const profile = JSON.parse(localStorage.getItem('userProfile')) || {
+                firstName: 'Guest',
+                lastName: 'User',
+                email: 'guest@example.com'
+            };
+
+            document.getElementById('firstName').value = profile.firstName || '';
+            document.getElementById('lastName').value = profile.lastName || '';
+            document.getElementById('email').value = profile.email || '';
+            document.getElementById('phone').value = profile.phone || '';
+            document.getElementById('address').value = profile.address || '';
+            document.getElementById('city').value = profile.city || '';
+            document.getElementById('state').value = profile.state || '';
+            document.getElementById('zip').value = profile.zip || '';
+
+            document.getElementById('displayName').textContent = `${profile.firstName} ${profile.lastName}`;
+            document.getElementById('displayEmail').textContent = profile.email;
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            const profile = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                zip: document.getElementById('zip').value
+            };
+
+            localStorage.setItem('userProfile', JSON.stringify(profile));
+            alert('Profile saved successfully!');
+            loadProfile();
+        }
+
+        function saveSettings(event) {
+            event.preventDefault();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password && password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            alert('Settings saved successfully!');
+            document.getElementById('settingsForm').reset();
+        }
+
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const ordersList = document.getElementById('ordersList');
+
+            if (orders.length === 0) {
+                ordersList.innerHTML = '<p style="color: #999;">No orders yet. <a href="products.html" style="color: #10b981;">Start shopping!</a></p>';
+                return;
+            }
+
+            ordersList.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-id">${order.id}</div>
+                        <div class="order-status">Delivered</div>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `${item.name} (x${item.quantity})`).join(', ')}
+                    </div>
+                    <div class="order-footer">
+                        <span>${order.date}</span>
+                        <span>Total: $${order.total.toFixed(2)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('userProfile');
+                alert('Logged out successfully!');
+                window.location.href = 'index.html';
+            }
+        }
+
+        loadProfile();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

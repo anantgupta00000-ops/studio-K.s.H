@@ -1,0 +1,19 @@
+{
+  "name": "khs-studio",
+  "version": "1.0.0",
+  "description": "KHS STUDIO - Premium fashion e-commerce store with luxury knitwear, sweaters, and designer apparel",
+  "main": "index.html",
+  "author": "KHS STUDIO Team",
+  "license": "MIT",
+  "keywords": [
+    "luxury-fashion",
+    "ecommerce",
+    "knitwear",
+    "designer-clothing",
+    "responsive-design"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/khs-studio.git"
+  }
+}
